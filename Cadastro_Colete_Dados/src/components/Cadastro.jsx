@@ -1,9 +1,19 @@
 import { useState } from 'react';
 import AjustarFoto from './AjustarFoto';
 import avatarPadrao from "../assets/avatar_padrao.jpg";
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { cadastroSchema } from '../schemas/cadastroSchema';
 import './Cadastro.css';
 
 function Cadastro() {
+    const {
+        register,
+        handleSubmit,
+        formState: { errors }
+    } = useForm({
+        resolver: zodResolver(cadastroSchema)
+    });
 
     // Dados do usuário
     const [nome, setNome] = useState('');
@@ -21,13 +31,12 @@ function Cadastro() {
     const [mensagem, setMensagem] = useState('');
 
     // Cadastro do usuário
-    function cadastrar(e) {
-        e.preventDefault();
+    function cadastrar(dados) {
 
         const dadosCadastro = {
-            nome,
-            email,
-            telefone
+            ...dados,
+            telefone,
+            foto
         };
 
         console.log('Dados coletados:', dadosCadastro);
@@ -119,7 +128,7 @@ function Cadastro() {
             </div>
 
             {/* Formulário */}
-            <form onSubmit={cadastrar}>
+            <form onSubmit={handleSubmit(cadastrar)}>
 
                 <div className="cadastro-field">
 
@@ -135,10 +144,14 @@ function Cadastro() {
                         type="text"
                         id="nome"
                         placeholder="Digite seu nome"
-                        value={nome}
-                        onChange={(e) => setNome(e.target.value)}
-                        required
+                        {...register('nome')}
                     />
+
+                    {errors.nome && (
+                        <p className="mensagem-erro">
+                            {errors.nome.message}
+                        </p>
+                    )}
 
                 </div>
 
@@ -156,10 +169,89 @@ function Cadastro() {
                         type="email"
                         id="email"
                         placeholder="Digite seu email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
+                        {...register('email')}
                     />
+
+                    {errors.email && (
+                        <p className="mensagem-erro">
+                            {errors.email.message}
+                        </p>
+                    )}
+
+                </div>
+
+                <div className="cadastro-field">
+
+                    <label
+                        className="cadastro-label"
+                        htmlFor="senha"
+                    >
+                        Senha:
+                    </label>
+
+                    <input
+                        className="cadastro-input"
+                        type="password"
+                        id="senha"
+                        placeholder="Digite sua senha"
+                        {...register('senha')}
+                    />
+
+                    {errors.senha && (
+                        <p className="mensagem-erro">
+                            {errors.senha.message}
+                        </p>
+                    )}
+
+                </div>
+
+                <div className="cadastro-field">
+
+                    <label
+                        className="cadastro-label"
+                        htmlFor="confirmarSenha"
+                    >
+                        Confirmar senha:
+                    </label>
+
+                    <input
+                        className="cadastro-input"
+                        type="password"
+                        id="confirmarSenha"
+                        placeholder="Confirme sua senha"
+                        {...register('confirmarSenha')}
+                    />
+
+                    {errors.confirmarSenha && (
+                        <p className="mensagem-erro">
+                            {errors.confirmarSenha.message}
+                        </p>
+                    )}
+
+                </div>
+
+                <div className="cadastro-field">
+
+                    <label
+                        className="cadastro-label"
+                        htmlFor="idade"
+                    >
+                        Idade:
+                    </label>
+
+                    <input
+                        className="cadastro-input"
+                        type="number"
+                        id="idade"
+                        placeholder="Digite sua idade"
+                        {...register('idade')}
+                    />
+
+                    {errors.idade && (
+                        <p className="mensagem-erro">
+                            {errors.idade.message}
+                        </p>
+                    )}
 
                 </div>
 
