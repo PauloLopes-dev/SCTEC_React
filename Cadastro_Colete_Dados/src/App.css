@@ -1,10 +1,31 @@
+/* Configuração geral da aplicação */
+
 * {
     box-sizing: border-box;
 }
 
-body {
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
     margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-    background: #e9edf0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #e9ecef;
+}
+
+/* Área principal */
+
+.app-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    width: 100%;
+    min-height: 100vh;
+
+    padding: clamp(12px, 3vw, 40px);
 }

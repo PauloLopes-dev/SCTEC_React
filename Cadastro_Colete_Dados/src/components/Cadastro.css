@@ -1,4 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
 .cadastro-container {
+    font-family: 'Poppins', sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -141,4 +144,12 @@
 .editor-botoes button:last-child {
     background-color: #757575;
     color: white;
+}
+
+.mensagem-erro {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: #dc2626;
+    margin-top: 4px;
 }
